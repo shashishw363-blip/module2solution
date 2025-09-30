@@ -1,0 +1,103 @@
+/* Box sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Basic typography */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 10px;
+}
+
+h1 {
+  font-size: 1.75em; /* 75% larger than default */
+  margin-bottom: 20px;
+}
+
+/* Container */
+.container {
+  overflow: hidden; /* to clear floats */
+}
+
+/* Sections */
+.section {
+  position: relative;
+  border: 1px solid black;
+  padding: 40px 15px 15px 15px; /* top padding pushes content below title */
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+/* Section Titles */
+.section-title {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 5px 10px;
+  border: 1px solid black;
+  font-size: 1.25em; /* 25% larger than dummy text */
+  color: white;
+}
+
+/* Background colors */
+.chicken {
+  background-color: #d2691e; /* chocolate */
+}
+.chicken .section-title {
+  background-color: #8b4513; /* saddle brown */
+}
+
+.beef {
+  background-color: #a52a2a; /* brown */
+}
+.beef .section-title {
+  background-color: #800000; /* maroon */
+}
+
+.sushi {
+  background-color: #4682b4; /* steel blue */
+}
+.sushi .section-title {
+  background-color: #1e90ff; /* dodger blue */
+}
+
+/* Responsive Layouts */
+
+/* Desktop - 3 columns */
+@media (min-width: 992px) {
+  .section {
+    float: left;
+    width: 33.33%;
+    margin-right: 1.5%;
+  }
+  .section:last-child {
+    margin-right: 0;
+  }
+}
+
+/* Tablet - 2 on first row, 1 full width second row */
+@media (min-width: 768px) and (max-width: 991px) {
+  .section {
+    float: left;
+    margin-right: 2%;
+  }
+  .section:nth-child(1),
+  .section:nth-child(2) {
+    width: 48%;
+  }
+  .section:nth-child(3) {
+    clear: both;
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* Mobile - stacked */
+@media (max-width: 767px) {
+  .section {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+  }
+}
