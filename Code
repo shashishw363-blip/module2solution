@@ -1,0 +1,104 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX 1000
+
+typedef struct Stack {
+    char data[MAX];
+    struct Stack *next;
+} Stack;
+
+void push(Stack **top, char *text) {
+    Stack *node = (Stack *)malloc(sizeof(Stack));
+    strcpy(node->data, text);
+    node->next = *top;
+    *top = node;
+}
+
+int pop(Stack **top, char *text) {
+    if (*top == NULL)
+        return 0;
+
+    Stack *temp = *top;
+    strcpy(text, temp->data);
+    *top = temp->next;
+    free(temp);
+    return 1;
+}
+
+void clearStack(Stack **top) {
+    char temp[MAX];
+    while (pop(top, temp));
+}
+
+void appendText(char *mainText) {
+    char buffer[MAX];
+    printf("Enter text: ");
+    fgets(buffer, MAX, stdin);
+
+    buffer[strcspn(buffer, "\n")] = '\0';
+    strcat(mainText, buffer);
+}
+void showText(char *text) {
+    printf("\nCurrent Text:\n%s\n", text);
+}
+
+int main() {
+    Stack *undoStack = NULL;
+    Stack *redoStack = NULL;
+
+    char text[MAX] = "";
+    int choice;
+
+    while (1) {
+        printf("\n--- UNDO REDO TEXT EDITOR ---\n");
+        printf("1. Append Text\n");
+        printf("2. Undo\n");
+        printf("3. Redo\n");
+        printf("4. Display\n");
+        printf("5. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+        getchar();
+
+        switch (choice) {
+        case 1:
+            push(&undoStack, text);
+            clearStack(&redoStack);
+            appendText(text);
+            break;
+
+        case 2:
+            if (pop(&undoStack, text)) {
+                push(&redoStack, text);
+                printf("Undo successful\n");
+            } else {
+                printf("No action to undo\n");
+            }
+            break;
+
+        case 3:
+            if (pop(&redoStack, text)) {
+                push(&undoStack, text);
+                printf("Redo successful\n");
+            } else {
+                printf("No action to redo\n");
+            }
+            break;
+
+        case 4:
+            showText(text);
+            break;
+
+        case 5:
+            clearStack(&undoStack);
+            clearStack(&redoStack);
+            exit(0);
+
+        default:
+            printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
